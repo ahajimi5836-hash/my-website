@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Brand Colors */
+  --color-brand: #12E7FF; /* Electric Cyan */
+  --color-brand-dark: #1E8FFF; /* Premium Blue */
+  --color-brand-accent: #7A5CFF; /* Cold Purple (Sparse usage) */
+  
+  /* Background System */
+  --color-bg: #040B12; /* Deep Space Black-Blue */
+  --color-bg-secondary: #071423; /* Layer 1 */
+  --color-bg-tertiary: #0B1E31; /* Layer 2 */
+  
+  /* Typography System */
+  --color-text-main: #F4FBFF;
+  --color-text-secondary: #93A9B8;
+  --color-text-muted: #60707D;
+
+  /* Card & Panel System */
+  --color-card: rgba(8, 20, 34, 0.78); /* Deep blue-black glass */
+  --color-card-border: rgba(18, 231, 255, 0.22); /* Cyan glow border */
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text-main antialiased selection:bg-brand/30 selection:text-brand;
+  }
+}
+
+/* Refined Glassmorphism */
+.glass {
+  @apply bg-[rgba(8,20,34,0.78)] backdrop-blur-xl border border-[rgba(18,231,255,0.15)];
+  box-shadow: inset 0 0 20px rgba(18, 231, 255, 0.02), 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.glass-dark {
+  @apply bg-[rgba(4,11,18,0.85)] backdrop-blur-2xl border border-[rgba(18,231,255,0.1)];
+  box-shadow: inset 0 0 30px rgba(18, 231, 255, 0.01), 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Button System */
+.glow-button {
+  @apply relative overflow-hidden transition-all duration-300;
+  background: linear-gradient(135deg, #12E7FF 0%, #1E8FFF 100%);
+  box-shadow: 0 0 15px rgba(18, 231, 255, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.2);
+  color: #040B12;
+}
+
+.glow-button:hover {
+  box-shadow: 0 0 25px rgba(18, 231, 255, 0.5), inset 0 0 15px rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  @apply bg-[#071423] border border-[#1E8FFF]/40 text-text-main transition-all duration-300 backdrop-blur-md;
+  box-shadow: inset 0 0 10px rgba(30, 143, 255, 0.05);
+}
+
+.secondary-button:hover {
+  @apply bg-[#0B1E31] border-[#7A5CFF]/60 text-text-main;
+  box-shadow: 0 0 15px rgba(122, 92, 255, 0.15), inset 0 0 15px rgba(122, 92, 255, 0.1);
+}
+
+/* Typography Gradients */
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-b from-[#F4FBFF] to-[#93A9B8];
+}
+
+.brand-gradient {
+  @apply bg-gradient-to-r from-[#12E7FF] to-[#1E8FFF];
+}
+
+/* Subtle Tech Background */
+.grid-bg {
+  background-image: 
+    radial-gradient(circle at center, rgba(18, 231, 255, 0.03) 0%, transparent 70%),
+    linear-gradient(to right, rgba(18, 231, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 231, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 80px 80px, 80px 80px;
+  background-position: center center;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
